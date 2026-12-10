@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>慢行手记 · 把一条街走成一下午</title>
+<style>
+:root{--paper:#f6f2ea;--card:#fffdf8;--ink:#22271f;--muted:#6f7568;--green:#2f4a3d;--clay:#c66a3e;--line:#e5dfd2;--r:18px;--sh:0 1px 2px rgba(34,39,31,.04),0 14px 30px -14px rgba(34,39,31,.16)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:var(--paper);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(620px 340px at 88% -8%,rgba(198,106,62,.15),transparent 70%),radial-gradient(720px 420px at 2% 108%,rgba(47,74,61,.13),transparent 70%)}
+.wrap{width:min(1080px,100% - 44px);margin-inline:auto}
+.nav{position:sticky;top:0;z-index:20;background:rgba(246,242,234,.8);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.navin{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:1.02rem;letter-spacing:.05em;color:var(--ink);text-decoration:none}
+.dot{width:11px;height:11px;border-radius:50%;background:var(--clay);box-shadow:0 0 0 4px rgba(198,106,62,.15)}
+.links{display:flex;gap:26px}
+.links a{position:relative;color:var(--muted);text-decoration:none;font-size:.92rem;transition:color .25s}
+.links a::after{content:"";position:absolute;left:0;bottom:-6px;height:2px;width:0;border-radius:2px;background:var(--clay);transition:width .3s}
+.links a:hover{color:var(--ink)}
+.links a:hover::after{width:100%}
+.hero{display:grid;grid-template-columns:1.12fr .88fr;gap:48px;align-items:center;padding:74px 0 84px}
+.kicker{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.18em;color:var(--clay);margin-bottom:16px}
+h1{font-size:clamp(2.05rem,5.2vw,3.4rem);line-height:1.16;letter-spacing:-.02em;font-weight:800}
+h1 em{font-style:normal;color:var(--green);background:linear-gradient(transparent 64%,rgba(198,106,62,.26) 64%,rgba(198,106,62,.26) 92%,transparent 92%)}
+.lead{margin-top:22px;max-width:33em;font-size:1.02rem;color:var(--muted)}
+.cta{display:flex;flex-wrap:wrap;gap:13px;margin-top:30px}
+.btn{display:inline-block;padding:13px 24px;border-radius:999px;font-size:.95rem;font-weight:600;text-decoration:none;background:var(--green);color:#fdfbf6;box-shadow:0 12px 24px -14px rgba(47,74,61,.95);transition:transform .25s,box-shadow .25s,background .25s}
+.btn:hover{transform:translateY(-2px);background:#263c31;box-shadow:0 18px 28px -16px rgba(47,74,61,.9)}
+.btn.ghost{background:transparent;color:var(--green);border:1px solid rgba(47,74,61,.32);box-shadow:none}
+.btn.ghost:hover{background:rgba(47,74,61,.07);border-color:rgba(47,74,61,.52)}
+.art{position:relative;display:grid;place-items:center;aspect-ratio:1/1;max-width:380px;width:100%;margin-inline:auto}
+.orb{width:60%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 32% 26%,#f6d3b2,#c66a3e 60%,#9d4d2a);box-shadow:0 32px 60px -30px rgba(157,77,42,.75)}
+.ringl{position:absolute;width:84%;aspect-ratio:1;border-radius:50%;border:1.5px dashed rgba(47,74,61,.3);animation:spin 46s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hint{position:absolute;bottom:4%;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:.78rem;color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 15px;box-shadow:var(--sh)}
+.sec{padding-bottom:76px}
+.sechead{margin-bottom:28px}
+.sechead h2{font-size:clamp(1.3rem,2.6vw,1.72rem);letter-spacing:-.01em;font-weight:800}
+.sechead p{margin-top:8px;font-size:.94rem;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(252px,1fr));gap:20px}
+.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px;box-shadow:var(--sh);transition:transform .3s,box-shadow .3s,border-color .3s}
+.card:hover{transform:translateY(-5px);border-color:#d8cfbb;box-shadow:0 24px 42px -22px rgba(34,39,31,.34)}
+.num{font-size:.76rem;font-weight:800;letter-spacing:.14em;color:var(--clay)}
+.card h3{margin-top:9px;font-size:1.1rem;letter-spacing:-.01em}
+.meta{margin-top:8px;font-size:.8rem;color:var(--muted)}
+.card p.desc{margin-top:13px;font-size:.91rem;color:#4d5449}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;padding-top:16px;border-top:1px dashed var(--line)}
+.tags span{font-size:.75rem;color:var(--green);background:rgba(47,74,61,.08);border-radius:999px;padding:4px 11px}
+.corner{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:var(--sh);transition:transform .3s,border-color .3s}
+.corner:hover{transform:translateY(-4px);border-color:#d8cfbb}
+.corner .ico{font-size:1.7rem;line-height:1}
+.corner h3{margin-top:11px;font-size:1rem}
+.corner p{margin-top:7px;font-size:.87rem;color:var(--muted)}
+.rules{display:grid;gap:14px}
+.rule{display:flex;gap:18px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;box-shadow:var(--sh);transition:transform .3s}
+.rule:hover{transform:translateX(5px)}
+.rule .idx{flex:none;font-size:.86rem;font-weight:800;letter-spacing:.1em;color:var(--clay);padding-top:3px}
+.rule h3{font-size:1rem}
+.rule p{margin-top:4px;font-size:.89rem;color:var(--muted)}
+footer{border-top:1px solid var(--line);background:rgba(255,253,248,.62)}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:26px;padding:44px 0 52px}
+.foot p{margin-top:10px;max-width:28em;font-size:.86rem;color:var(--muted)}
+.foot .sign{font-size:.82rem;color:var(--muted)}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:820px){.hero{grid-template-columns:1fr;gap:34px;padding:50px 0 58px}.art{max-width:290px}}
+@media(max-width:520px){.links{gap:15px}.links a{font-size:.84rem}.wrap{width:calc(100% - 34px)}.foot{padding:34px 0 42px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header class="nav">
+<div class="wrap navin">
+<a class="brand" href="#top"><span class="dot"></span>慢行手记</a>
+<nav class="links">
+<a href="#routes">路线</a>
+<a href="#corners">街角</a>
+<a href="#rules">规矩</a>
+</nav>
+</div>
+</header>
+<main>
+<section class="hero wrap" id="top">
+<div class="reveal">
+<p class="kicker">城市散步笔记</p>
+<h1>把一条街<br><em>走成一下午</em></h1>
+<p class="lead">这里收着我自己走出来的路线、街角亮着的窗、拐弯处那棵树。不看导航，不赶时间，走累了就在台阶上坐一会儿。</p>
+<div class="cta">
+<a class="btn" href="#routes">三条走熟的路</a>
+<a class="btn ghost" href="#rules">走路的三条规矩</a>
+</div>
+</div>
+<div class="art reveal" aria-hidden="true">
+<div class="ringl"></div>
+<div class="orb"></div>
+<span class="hint">今日东南风 2 级 · 适合出门</span>
+</div>
+</section>
+<section class="wrap sec" id="routes">
+<div class="sechead reveal">
+<h2>三条走熟了的路</h2>
+<p>每一条都走过不止十次，闭着眼也知道该在哪儿拐弯。</p>
+</div>
+<div class="grid">
+<article class="card reveal">
+<span class="num">01</span>
+<h3>老城墙下的树荫线</h3>
+<p class="meta">4.2 公里 · 约 90 分钟 · 平路</p>
+<p class="desc">沿着旧城墙根往东走，梧桐把阳光筛成碎片。中途有两家卖凉茶的小铺，第二家的杯子是玻璃的，喝完要自己放回木架上。</p>
+<div class="tags"><span>树荫多</span><span>有长椅</span><span>适合午后</span></div>
+</article>
+<article class="card reveal">
+<span class="num">02</span>
+<h3>沿河向西的下坡路</h3>
+<p class="meta">3.6 公里 · 约 70 分钟 · 缓下坡</p>
+<p class="desc">从桥头出发，一路顺水往西。傍晚能赶上一整片橘色的天，河面上有货船慢慢过去，汽笛声比想象中轻。</p>
+<div class="tags"><span>看日落</span><span>河风</span><span>人少</span></div>
+</article>
+<article class="card reveal">
+<span class="num">03</span>
+<h3>菜市场到旧铁路的短路</h3>
+<p class="meta">2.1 公里 · 约 45 分钟 · 窄巷多</p>
+<p class="desc">穿过早市，绕过废弃的老站台。铁轨边的狗尾巴草长得比人高，风一吹整片都在动，站着看能看很久。</p>
+<div class="tags"><span>烟火气</span><span>早上去</span><span>穿旧鞋</span></div>
+</article>
+</div>
+</section>
+<section class="wrap sec" id="corners">
+<div class="sechead reveal">
+<h2>顺手记下的街角</h2>
+<p>走着走着就停下来的那种地方，没什么理由。</p>
+</div>
+<div class="grid">
+<div class="corner reveal"><div class="ico">🐈</div><h3>窗台上的猫</h3><p>五点二十分它准时出现在二楼窗台，尾巴垂下来，像一根挂着的绳子。</p></div>
+<div class="corner reveal"><div class="ico">🧵</div><h3>修鞋的老爷子</h3><p>一天只说三句话，但每双鞋都被他擦得发亮，摆在脚边一排。</p></div>
+<div class="corner reveal"><div class="ico">🥖</div><h3>三点钟的面包香</h3><p>面包店每天下午开门，队伍排到巷子口，没有一个人不耐烦。</p></div>
+<div class="corner reveal"><div class="ico">🚏</div><h3>贴了三层的站牌</h3><p>最底下一层是十年前的电影海报，边角卷起来，字还认得出。</p></div>
+</div>
+</section>
+<section class="wrap sec" id="rules">
+<div class="sechead reveal">
+<h2>走路的三条规矩</h2>
+<p>不算规矩，只是走了这么多年，慢慢攒下的习惯。</p>
+</div>
+<div class="rules">
+<div class="rule reveal"><span class="idx">01</span><div><h3>不走最短路线</h3><p>最短的那条是留给赶路的人的。绕一个弯，常常就多看见一扇门、一棵树、一个人的下午。</p></div></div>
+<div class="rule reveal"><span class="idx">02</span><div><h3>累了就坐下来</h3><p>台阶、花坛边、公交站的长椅都行。坐着的时候，才看得清对面那栋楼长什么样。</p></div></div>
+<div class="rule reveal"><span class="idx">03</span><div><h3>带一瓶水，穿旧鞋</h3><p>走远了脚会疼，疼了就说明今天走够了。回家，明天再接着往西。</p></div></div>
+</div>
+</section>
+</main>
+<footer>
+<div class="wrap foot">
+<div>
+<a class="brand" href="#top"><span class="dot"></span>慢行手记</a>
+<p>这一页还在继续写。下一期想多收一条河边的小路，和菜市场后面那家没有名字的豆浆摊。</p>
+</div>
+<span class="sign">一个人走的路，写给自己看。</span>
+</div>
+</footer>
+<script>
+var els=document.querySelectorAll('.reveal');
+if('IntersectionObserver' in window){
+var io=new IntersectionObserver(function(es){
+es.forEach(function(e){
+if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}
+});
+},{threshold:.12});
+els.forEach(function(el,i){el.style.transitionDelay=(i%3)*70+'ms';io.observe(el);});
+}else{els.forEach(function(el){el.classList.add('in');});}
+</script>
+</body>
+</html>
